@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+:root{--ink:#493b3b;--muted:#8c7775;--rose:#b86f78;--paper:#fffaf7;--line:#eadbd6}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fbf2ee;color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+.ambient{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(80px);opacity:.28;pointer-events:none;z-index:-1}
+.ambient-one{background:#edc5c5;top:-130px;left:-120px}.ambient-two{background:#e9d6bd;right:-140px;top:42%}
+main{width:min(100% - 36px,960px);margin:auto}
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 12px 55px}
+.eyebrow{font-size:.68rem;letter-spacing:.22em;color:var(--rose);font-weight:600}
+.heart-mark{font-size:2.5rem;color:#c77f86;margin:18px 0 6px}
+h1,h2{font-family:"Playfair Display",serif;font-weight:500;line-height:1.13}
+h1{font-size:clamp(2.7rem,8vw,5.5rem);margin:8px 0 18px}h1 em,h2 em{color:var(--rose);font-weight:500}
+.hero-copy,.section-intro{color:var(--muted);line-height:1.8}
+.date-pill{border:1px solid var(--line);border-radius:99px;padding:11px 18px;margin:23px 0 25px;font-size:.68rem;letter-spacing:.12em;color:#8a6c6b}
+.date-pill span{padding:0 8px;color:var(--rose)}
+.primary-button{border:0;background:#a96370;color:white;border-radius:99px;padding:14px 24px;font:600 .9rem "DM Sans";cursor:pointer;box-shadow:0 9px 25px #a9637030;transition:.2s}
+.primary-button:hover{transform:translateY(-2px);background:#925461}.primary-button span{padding-left:12px}
+.tiny-note{font-size:.72rem;color:#a28d89;margin-top:15px}
+.section{padding:80px 0;text-align:center}.section h2{font-size:clamp(2.2rem,6vw,3.5rem);margin:10px 0 26px}
+.letter-card{max-width:720px;margin:30px auto 0;background:#fffaf7;border:1px solid #efdfda;border-radius:18px;padding:clamp(24px,5vw,48px);text-align:left;box-shadow:0 18px 55px #87655b0d}
+.letter-card p{font-size:1rem;line-height:1.95;color:#685655;margin:0 0 17px}.letter-card p:first-child{font-weight:600;color:#a96370}
+.signature{padding-top:8px!important;font-family:"Playfair Display",serif;font-size:1.4rem!important;color:#a96370!important}.signature span{font-size:1.5rem}.signature small{font:500 .85rem "DM Sans";color:#8d7774}
+.gallery-section{padding-top:55px}.section-intro{margin:-12px auto 30px;max-width:500px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;text-align:left}
+.gallery figure{margin:0;background:#fffaf7;padding:9px 9px 15px;border:1px solid #efdfda;box-shadow:0 12px 30px #87655b10;transform:rotate(var(--tilt,0deg));transition:transform .25s}
+.gallery figure:nth-child(odd){--tilt:-1deg}.gallery figure:nth-child(even){--tilt:1deg}.gallery figure:hover{transform:rotate(0) translateY(-4px)}
+.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:3px}.gallery figcaption{font-family:"Playfair Display",serif;text-align:center;color:#806c68;font-size:.88rem;padding:12px 3px 0}
+.closing{max-width:650px;margin:20px auto 40px;padding:80px 25px;background:#fff9f5;border:1px solid #efdfda;border-radius:22px}
+.closing-heart{font-size:2.5rem;color:var(--rose)}.closing h2{margin:18px 0}.closing-copy{color:var(--muted);line-height:1.9;max-width:440px;margin:0 auto}.final-sign{font-family:"Playfair Display",serif;font-style:italic;font-size:1.5rem;color:var(--rose);margin:28px 0 10px}.anniversary-date{font-size:.7rem;letter-spacing:.2em;color:#a58d88}
+.music-control{position:fixed;right:18px;bottom:18px;z-index:5;display:flex;align-items:center;gap:10px;background:#fffaf2ed;border:1px solid var(--line);border-radius:99px;padding:7px 14px 7px 7px;box-shadow:0 8px 25px #493b3b18}
+.music-control button{width:38px;height:38px;border:0;border-radius:50%;background:#a96370;color:white;font-size:1.1rem;cursor:pointer}.music-control span{font-size:.72rem;color:#806c68}
+footer{text-align:center;padding:15px 15px 35px;color:#a18b87;font-size:.72rem}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(min-width:720px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.gallery img{aspect-ratio:4/5}}
+@media(max-width:480px){.hero{min-height:88vh}.date-pill{font-size:.58rem;padding:10px 12px}.gallery{gap:10px}.gallery figure{padding:6px 6px 10px}.gallery figcaption{font-size:.78rem}.music-control{right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none}}
